@@ -1,0 +1,75 @@
+# Memeai Bot Configuration
+
+blockchain:
+  networks:
+    - ethereum
+    - bsc
+    - base
+  
+  rpc_endpoints:
+    ethereum: "https://eth.llamarpc.com"
+    bsc: "https://bsc-dataseed.binance.org/"
+    base: "https://mainnet.base.org"
+  
+  dex_routers:
+    uniswap_v2: "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D"
+    uniswap_v3: "0xE592427A0AEce92De3Edee1F18E0157C05861564"
+    pancakeswap: "0x10ED43C718714eb63d5aA57B78B54704E256024E"
+
+social:
+  # Social media APIs disabled for on-chain only operation
+  twitter:
+    enabled: false
+  reddit:
+    enabled: false
+  telegram:
+    enabled: false
+
+notifications:
+  # Telegram notifications for alerts (not social monitoring)
+  telegram:
+    enabled: true
+    # Set via environment variables:
+    # TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID
+    bot_token: ${TELEGRAM_BOT_TOKEN}
+    chat_id: ${TELEGRAM_CHAT_ID}
+    
+trading_rules:
+  # Preset rules for automated buy/sell decisions
+  min_score_to_buy: 0.6  # Minimum on-chain score (0-1)
+  min_liquidity: 10  # Minimum liquidity in ETH/BNB
+  require_liquidity_lock: false  # Require liquidity to be locked
+  max_rug_pull_risk: 0.7  # Maximum acceptable rug pull risk (0-1)
+  auto_execute_trades: false  # Set to true for fully automated trading
+
+trading:
+  # IMPORTANT: Set these via environment variables for security
+  # wallet_address: ""
+  # private_key: ""
+  
+  max_position_size: 0.1  # ETH or BNB per trade
+  min_liquidity: 10  # Minimum liquidity in ETH/BNB
+  slippage_tolerance: 0.05  # 5%
+  gas_price_multiplier: 1.2
+
+risk_management:
+  max_portfolio_risk: 0.2  # 20% max portfolio at risk
+  stop_loss_percentage: 0.3  # 30% stop loss
+  take_profit_percentage: 2.0  # 200% take profit
+  max_concurrent_positions: 5
+  min_profit_threshold: 0.1  # 10% minimum profit
+
+scam_detection:
+  min_contract_age: 3600  # 1 hour minimum
+  max_holder_concentration: 0.5  # 50% max for top holders
+  min_holder_count: 50
+  check_honeypot: true
+  check_source_code: true
+
+ml_models:
+  hype_detection_threshold: 0.7
+  sentiment_threshold: 0.6
+
+logging:
+  level: "INFO"
+  format: "<green>{time:YYYY-MM-DD HH:mm:ss}</green> | <level>{level: <8}</level> | <cyan>{name}</cyan>:<cyan>{function}</cyan> - <level>{message}</level>"
