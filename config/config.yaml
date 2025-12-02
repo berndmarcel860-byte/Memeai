@@ -17,24 +17,30 @@ blockchain:
     pancakeswap: "0x10ED43C718714eb63d5aA57B78B54704E256024E"
 
 social:
+  # Social media APIs disabled for on-chain only operation
   twitter:
     enabled: false
-    keywords:
-      - "#memecoin"
-      - "#altcoin"
-      - "#crypto"
-      - "#DeFi"
-  
   reddit:
     enabled: false
-    subreddits:
-      - "CryptoMoonShots"
-      - "SatoshiStreetBets"
-      - "CryptoCurrency"
-  
   telegram:
     enabled: false
-    channels: []
+
+notifications:
+  # Telegram notifications for alerts (not social monitoring)
+  telegram:
+    enabled: true
+    # Set via environment variables:
+    # TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID
+    bot_token: ${TELEGRAM_BOT_TOKEN}
+    chat_id: ${TELEGRAM_CHAT_ID}
+    
+trading_rules:
+  # Preset rules for automated buy/sell decisions
+  min_score_to_buy: 0.6  # Minimum on-chain score (0-1)
+  min_liquidity: 10  # Minimum liquidity in ETH/BNB
+  require_liquidity_lock: false  # Require liquidity to be locked
+  max_rug_pull_risk: 0.7  # Maximum acceptable rug pull risk (0-1)
+  auto_execute_trades: false  # Set to true for fully automated trading
 
 trading:
   # IMPORTANT: Set these via environment variables for security

@@ -2,6 +2,25 @@
 
 An intelligent AI-powered bot that tracks new meme coin launches, analyzes social trends, monitors liquidity, and automates trading decisions to profit from early opportunities.
 
+## 🚀 Two Modes of Operation
+
+### 1. **On-Chain Only Bot (Recommended for No Social APIs)**
+Pure blockchain analysis with Telegram alerts - **No social media APIs required!**
+
+- ✅ Scans new token launches on DEXes
+- ✅ Checks liquidity and liquidity locks
+- ✅ Detects honeypots and scams
+- ✅ Analyzes contract safety
+- ✅ Evaluates ownership status
+- ✅ Applies preset buy/sell rules
+- ✅ Sends Telegram alerts for every opportunity
+- ✅ Automated trading based on on-chain data only
+
+**Run with:** `python run_onchain_bot.py --mode continuous`
+
+### 2. **Full-Featured Bot (Requires Social APIs)**
+Comprehensive analysis including social media sentiment and trends.
+
 ## Features
 
 ### 🔍 Blockchain Monitoring
@@ -101,16 +120,35 @@ TELEGRAM_BOT_TOKEN=your_token
 
 ## Usage
 
-### Basic Commands
+### On-Chain Only Bot (No Social APIs)
 
 **Single Scan**
 ```bash
-python -m src.memeai --mode scan --network ethereum
+python run_onchain_bot.py --mode scan --network ethereum
 ```
 
 **Monitor Positions**
 ```bash
-python -m src.memeai --mode monitor
+python run_onchain_bot.py --mode monitor
+```
+
+**Continuous Operation (Recommended)**
+```bash
+python run_onchain_bot.py --mode continuous --network bsc --interval 5
+```
+
+This will:
+- Scan for new tokens every 5 minutes
+- Analyze liquidity, honeypot risks, contract safety
+- Send Telegram alert for every opportunity found
+- Auto-execute trades based on preset rules
+- Monitor positions with stop-loss/take-profit
+
+### Full-Featured Bot (With Social APIs)
+
+**Single Scan**
+```bash
+python -m src.memeai --mode scan --network ethereum
 ```
 
 **Continuous Operation**
@@ -120,27 +158,47 @@ python -m src.memeai --mode continuous --network bsc
 
 ### Python API
 
+**On-Chain Only Bot:**
+```python
+from src.memeai.onchain_bot import OnChainMemeBot
+
+# Initialize bot (no social APIs needed)
+bot = OnChainMemeBot(config_path='config/config.yaml')
+
+# Scan for new tokens with on-chain analysis
+new_tokens = bot.scan_new_tokens(network='ethereum')
+
+# Analyze specific token (on-chain only)
+analysis = bot.analyze_token_onchain('ethereum', '0x...')
+
+# Check if passes all safety checks
+if analysis['passes_basic_checks']:
+    # Execute if profitable
+    result = bot.execute_if_profitable(analysis)
+
+# Monitor and auto-exit positions
+actions = bot.monitor_and_exit_positions()
+
+# Run complete cycle
+results = bot.run_scan_and_trade_cycle(network='ethereum')
+```
+
+**Full-Featured Bot:**
 ```python
 from src.memeai import MemeaiBot
 
-# Initialize bot
+# Initialize bot (requires social APIs)
 bot = MemeaiBot(config_path='config/config.yaml')
 
-# Scan for opportunities
+# Scan for opportunities (includes social analysis)
 opportunities = bot.scan_for_opportunities(network='ethereum')
 
-# Analyze specific token
+# Analyze specific token (full analysis)
 analysis = bot.analyze_token('ethereum', '0x...')
 
 # Execute trade
 if analysis['safe_to_trade']:
     result = bot.execute_trade_decision(analysis)
-
-# Monitor positions
-actions = bot.monitor_positions()
-
-# Get portfolio status
-status = bot.get_portfolio_status()
 ```
 
 ## Architecture
