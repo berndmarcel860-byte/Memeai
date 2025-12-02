@@ -177,20 +177,23 @@ class PortfolioManager:
         max_drawdown = 0.0
         
         if historical_returns and len(historical_returns) > 0:
-            import numpy as np
-            returns_array = np.array(historical_returns)
-            avg_return = np.mean(returns_array)
-            std_return = np.std(returns_array)
-            
-            # Sharpe ratio (simplified, assuming risk-free rate = 0)
-            if std_return > 0:
-                sharpe_ratio = avg_return / std_return
-            
-            # Max drawdown
-            cumulative = np.cumprod(1 + returns_array)
-            running_max = np.maximum.accumulate(cumulative)
-            drawdown = (cumulative - running_max) / running_max
-            max_drawdown = np.min(drawdown)
+            try:
+                import numpy as np
+                returns_array = np.array(historical_returns)
+                avg_return = np.mean(returns_array)
+                std_return = np.std(returns_array)
+                
+                # Sharpe ratio (simplified, assuming risk-free rate = 0)
+                if std_return > 0:
+                    sharpe_ratio = avg_return / std_return
+                
+                # Max drawdown
+                cumulative = np.cumprod(1 + returns_array)
+                running_max = np.maximum.accumulate(cumulative)
+                drawdown = (cumulative - running_max) / running_max
+                max_drawdown = np.min(drawdown)
+            except ImportError:
+                logger.warning("NumPy not available for advanced metrics")
         
         return {
             'total_value': total_current,

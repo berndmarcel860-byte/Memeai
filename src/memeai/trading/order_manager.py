@@ -219,13 +219,14 @@ class OrderManager:
     
     def save_state(self, filepath: str = 'data/positions.json'):
         """Save current state to file"""
+        import os
+        
         state = {
             'active_positions': self.active_positions,
             'order_history': self.order_history
         }
         
         try:
-            import os
             os.makedirs(os.path.dirname(filepath), exist_ok=True)
             with open(filepath, 'w') as f:
                 json.dump(state, f, indent=2)
